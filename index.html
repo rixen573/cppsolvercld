@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Решатель — задачи, код, запуск</title>
+<style>
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--head:"Unbounded","Arial Black",Impact,system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[data-theme="light"]{color-scheme:light;--bg:#fff4d6;--surface:#fffdf6;--ink:#141414;--muted:#5b5646;--bd:#141414;--sh:#141414;--dot:rgba(20,20,20,.13);--accent:#ff5c8a;--accent-ink:#141414;--c1:#ffd23f;--c2:#ff8fab;--c3:#7bdff2;--code-bg:#1b1b2f;--code-ink:#f1f1f1;--k:#ff8fab;--t:#7bdff2;--s:#ffd23f;--c:#8a8aa8;--n:#b2f7a8;--p:#c9a7ff;--f:#ffb86b;--err:#c62828}
+html[data-theme="dark"]{color-scheme:dark;--bg:#120f1f;--surface:#1d1830;--ink:#f6f1ff;--muted:#a79ec4;--bd:#f6f1ff;--sh:#7c3aed;--dot:rgba(246,241,255,.1);--accent:#c4f042;--accent-ink:#141414;--c1:#c4f042;--c2:#ff5fa2;--c3:#55e1ff;--code-bg:#0a0816;--code-ink:#ece8ff;--k:#ff5fa2;--t:#55e1ff;--s:#ffd23f;--c:#7d7699;--n:#c4f042;--p:#c9a7ff;--f:#ffb86b;--err:#ff8a80}
+html[data-theme="notebook"]{color-scheme:light;--bg:#ffd6e8;--surface:#fffafd;--ink:#2a1b3d;--muted:#6d5a80;--bd:#2a1b3d;--sh:#2a1b3d;--dot:rgba(42,27,61,.14);--accent:#7c4dff;--accent-ink:#ffffff;--c1:#ffe45e;--c2:#b8f2e6;--c3:#aed9ff;--code-bg:#2a1b3d;--code-ink:#f5ecff;--k:#ff9ed0;--t:#aed9ff;--s:#ffe45e;--c:#9d8ab5;--n:#b8f2e6;--p:#d2b8ff;--f:#ffc78a;--err:#c62828}
+html[data-theme="terminal"]{color-scheme:light;--bg:#d9f7e8;--surface:#f5fff9;--ink:#0d2b1f;--muted:#456b5a;--bd:#0d2b1f;--sh:#0d2b1f;--dot:rgba(13,43,31,.14);--accent:#00a86b;--accent-ink:#ffffff;--c1:#ffe066;--c2:#ffadad;--c3:#a0e7ff;--code-bg:#0d2b1f;--code-ink:#d9f7e8;--k:#7ee8a8;--t:#a0e7ff;--s:#ffe066;--c:#5f8573;--n:#ff9ec4;--p:#b8a1ff;--f:#ffc078;--err:#c62828}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.5px,transparent 1.7px) 0 0/22px 22px;color:var(--ink);font:16px/1.6 var(--body);overflow-x:hidden}
+::selection{background:var(--c2);color:#141414}
+button{font:inherit;cursor:pointer}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg i{position:absolute;display:block;border:3px solid var(--bd)}
+.bg .s1{width:110px;height:110px;border-radius:50%;background:var(--c1);top:14%;right:5%}
+.bg .s2{width:80px;height:80px;border-radius:18px;background:var(--c2);bottom:12%;left:2%;transform:rotate(14deg)}
+.bg .s3{width:70px;height:70px;border-radius:50%;background:var(--c3);top:62%;right:2%}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 20px 40px}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:12px 20px;background:var(--bg);border-bottom:3px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 1rem var(--head)}
+.logo b{display:grid;place-items:center;width:44px;height:44px;background:var(--c1);color:#141414;border:3px solid var(--bd);border-radius:12px;box-shadow:3px 3px 0 var(--sh);transform:rotate(-6deg);font:900 .85rem var(--mono)}
+.nav{display:flex;gap:6px}.nav a{color:var(--ink);text-decoration:none;font-weight:800;padding:6px 14px;border:3px solid transparent;border-radius:999px}
+.nav a:hover{border-color:var(--bd);background:var(--c1);color:#141414}
+.btns2{display:flex;gap:8px;align-items:center}.btns2 select{width:auto;padding:8px 12px}
+@media (max-width:780px){.nav{display:none}.logo span{display:none}}
+.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:30px;align-items:center;padding:42px 0 30px}
+.hero h1{font:900 clamp(1.9rem,4.6vw,3.5rem)/1.08 var(--head);margin:16px 0}
+.hero h1 mark{display:inline-block;background:var(--c1);color:#141414;padding:0 .18em;border:3px solid var(--bd);border-radius:12px;transform:rotate(-2deg)}
+.hero p{font-size:1.1rem;max-width:34em;margin:0 0 18px}
+.sticker{display:inline-block;background:var(--c2);color:#141414;border:3px solid var(--bd);border-radius:999px;padding:5px 14px;font:800 .8rem var(--body);transform:rotate(-2deg);box-shadow:3px 3px 0 var(--sh)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills span{padding:5px 12px;border:2.5px solid var(--bd);border-radius:999px;background:var(--surface);font-weight:700;font-size:.88rem}
+.codecard{position:relative;background:var(--code-bg);color:var(--code-ink);border:3px solid var(--bd);border-radius:18px;box-shadow:8px 8px 0 var(--sh);padding:14px 18px 18px;transform:rotate(3deg)}
+.codecard u{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;background:var(--c2);border:2px solid #141414}.codecard u:nth-child(2){background:var(--c1)}.codecard u:nth-child(3){background:var(--c3)}
+.codecard pre{margin:12px 0 0;font:14px/1.65 var(--mono)}
+.badge100{position:absolute;right:-16px;top:-30px;width:86px;height:86px;border-radius:50%;background:var(--c1);color:#141414;border:3px solid var(--bd);display:grid;place-items:center;text-align:center;font:900 .72rem/1.15 var(--head);transform:rotate(12deg)}
+@media (max-width:780px){.hero{grid-template-columns:1fr;padding-top:26px}.hero-art{display:none}}
+.ticker{margin:0 -20px 36px;border-block:3px solid var(--bd);background:var(--c2);color:#141414;overflow:hidden;font:800 .92rem var(--mono)}
+.ticker div{display:flex;gap:34px;width:max-content;padding:10px 0}
+.app{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+@media (max-width:999px){.app{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:3px solid var(--bd);border-radius:22px;box-shadow:8px 8px 0 var(--sh);padding:20px;min-width:0}
+.ph{display:flex;align-items:center;gap:10px;font:800 1rem var(--head);margin:22px 0 12px}.ph:first-child{margin-top:0}
+.ph i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c1);color:#141414;border:3px solid var(--bd);font:900 .95rem var(--mono);font-style:normal}
+.ph.s2 i{background:var(--c2)}.ph.s3 i{background:var(--c3)}
+textarea,input,select{width:100%;background:var(--surface);color:var(--ink);border:3px solid var(--bd);border-radius:14px;padding:12px 14px;font:inherit}
+textarea:focus,input:focus,select:focus{outline:none;box-shadow:4px 4px 0 var(--c3)}
+#task{min-height:170px;resize:vertical;font-size:1.02rem}
+#stdin{min-height:72px;font:14px/1.5 var(--mono)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.hint{color:var(--muted);font-size:.86rem}
+.primary{background:var(--accent);color:var(--accent-ink);border:3px solid var(--bd);border-radius:14px;padding:12px 24px;font:800 .95rem var(--head);box-shadow:5px 5px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+.primary:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--sh)}.primary:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--sh)}
+.primary:disabled{opacity:.6;cursor:wait}
+.ghost{background:var(--surface);color:var(--ink);border:3px solid var(--bd);border-radius:12px;padding:8px 14px;font-weight:800;box-shadow:3px 3px 0 var(--sh);transition:transform .12s,background .12s}
+.ghost:hover{background:var(--c1);color:#141414;transform:translate(-1px,-1px)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}#hist[hidden]{display:none}
+.chip{background:var(--surface);color:var(--ink);border:2.5px solid var(--bd);border-radius:999px;padding:5px 13px;font:700 .84rem var(--body);transition:transform .15s,background .15s}
+.chip:hover{background:var(--c1);color:#141414;transform:rotate(-2deg) translateY(-2px)}
+.examples{margin-top:20px}.examples h3{font:800 .82rem var(--body);margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.card{text-align:left;color:#141414;border:3px solid var(--bd);border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 var(--sh);transition:transform .15s}
+.card:nth-child(1){background:var(--c1)}.card:nth-child(2){background:var(--c2)}.card:nth-child(3){background:var(--c3)}
+.card:hover{transform:translate(-2px,-3px) rotate(-1deg)}.card b{display:block;font-size:.9rem;margin-bottom:3px}.card span{display:block;font-size:.8rem;opacity:.8;line-height:1.35}
+#err{color:var(--err);font-weight:800;margin-top:12px;white-space:pre-wrap}
+#notice{margin-top:14px;padding:14px 16px;border:3px dashed var(--bd);border-radius:16px;background:var(--c1);color:#141414}
+#notice[hidden]{display:none}#notice h3{margin:0 0 6px;font:800 1rem var(--head)}#notice p{margin:0 0 8px}#notice p:last-child{margin:0}
+.solverow{position:sticky;bottom:0;z-index:5;background:var(--surface);padding:10px 0}
+.codebox{background:var(--code-bg);border:3px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--sh)}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:var(--c3);border-bottom:3px solid var(--bd);color:#141414}
+.tabs{display:flex;gap:6px;align-items:center}.tabs::before{content:"●●●";letter-spacing:2px;font-size:.7rem;margin-right:6px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.codebar button,.codebar select{width:auto;background:#fff;color:#141414;border:2.5px solid #141414;border-radius:10px;padding:5px 11px;font:800 .78rem var(--body);box-shadow:none}
+.codebar button:hover{background:var(--c1)}.tab.on{background:var(--c1)!important}
+pre{margin:0;padding:16px;overflow:auto;color:var(--code-ink);font:13.5px/1.65 var(--mono);tab-size:4}
+#edwrap{display:flex;flex-direction:column}#edwrap[hidden]{display:none}
+#codepre{min-height:300px;max-height:480px}
+#code{display:block;outline:none;min-height:1.6em}
+#code:empty::before{content:"Здесь появится решение. Можно вставить сюда и свой код на C++ и запустить его.";color:var(--c);font-style:italic}
+.k{color:var(--k)}.t{color:var(--t)}.s{color:var(--s)}.c{color:var(--c);font-style:italic}.n{color:var(--n)}.p{color:var(--p)}.f{color:var(--f)}
+#diffpre{padding:12px 0;max-height:480px}
+.dl{display:block;padding:0 18px 0 6px;white-space:pre;min-width:max-content}
+.dl.add{background:rgba(46,160,67,.25)}.dl.del{background:rgba(248,81,73,.25)}
+.dl .mk{display:inline-block;width:1.6em;text-align:center;color:#8a8aa8;user-select:none}.dl.add .mk{color:#3fb950}.dl.del .mk{color:#f85149}
+.dl.gap{color:#8a8aa8;font-style:italic;padding-left:14px}
+.diffbar,.statusbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-top:2px solid #2d2d44;color:#a9a9c0;font-size:.8rem}
+.statusbar{justify-content:flex-start;gap:14px;white-space:pre}.diffbar[hidden]{display:none}
+.diffbar button{border:2.5px solid #141414;border-radius:8px;padding:6px 12px;font:800 .8rem var(--body);background:#fff;color:#141414}
+#applyfix{background:#7ee787!important}
+.expl,.reviewbox{margin-top:18px;padding:16px 18px;border:3px solid var(--bd);border-left-width:12px;border-radius:16px;background:var(--surface);box-shadow:4px 4px 0 var(--sh)}
+.expl h2,.reviewbox h2{font:800 1rem var(--head);margin:0 0 10px}.expl p{margin:0 0 10px}.expl p:last-child{margin:0}
+.reviewbox{border-left-color:var(--c2)}.reviewbox[hidden]{display:none}
+.expl code{background:var(--bg);padding:1px 6px;border-radius:6px;font:.88em var(--mono)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.badge{padding:4px 12px;border:2.5px solid var(--bd);border-radius:999px;background:var(--c3);color:#141414;font:800 .8rem var(--mono)}
+.sug{padding:14px 0}.sug+.sug{border-top:3px dashed var(--bd)}.sug h3{margin:0 0 4px;font-size:.98rem}.sug p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:640px){.diff{grid-template-columns:1fr}}
+.mini{background:var(--code-bg);border:2.5px solid var(--bd);border-radius:12px;overflow-x:auto}.mini .lab{padding:7px 12px 0;font-size:.72rem;color:#a9a9c0}.mini pre{padding:8px 12px 12px;font-size:12.5px}
+#runout{margin:14px 0 0;background:var(--code-bg);border:3px solid var(--bd);border-radius:14px;white-space:pre-wrap}#runout:empty{display:none}
+#hintbox{margin-top:12px;padding:12px 14px;border:3px solid var(--bd);border-radius:12px;background:var(--c1);color:#141414;font-size:.92rem}#hintbox:empty{display:none}
+#fixbtn{margin-top:12px}#fixout{margin-top:12px}#fixout p{margin:0 0 8px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin:0}.chk input{width:20px;height:20px;padding:0;accent-color:var(--accent)}
+footer{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:44px;padding:22px 24px;background:var(--c3);color:#141414;border:3px solid var(--bd);border-radius:22px;box-shadow:8px 8px 0 var(--sh);font-weight:700}
+footer .logo{color:#141414}footer b#solvedN{display:inline-block;min-width:1.8em;text-align:center;background:var(--c1);border:2.5px solid #141414;border-radius:8px;padding:0 6px}
+footer button{background:#fff;color:#141414;border:3px solid #141414;border-radius:12px;padding:8px 14px;font-weight:800;box-shadow:3px 3px 0 #141414}
+dialog{border:3px solid var(--bd);border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:8px 8px 0 var(--sh);padding:24px;width:min(460px,92vw)}
+dialog::backdrop{background:rgba(20,20,20,.55)}dialog h2{margin:0 0 14px;font:800 1.1rem var(--head)}
+label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin:14px 0 5px}.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.spin{display:inline-block;width:14px;height:14px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+.ticker div{animation:marq 32s linear infinite}.bg i{animation:float 9s ease-in-out infinite}.bg .s2{animation-duration:12s}.bg .s3{animation-duration:15s}
+.hero-txt,.hero-art,.pane{animation:rise .6s ease both}.hero-art{animation-delay:.12s}#pRight{animation-delay:.15s}
+.badge100{animation:float 6s ease-in-out infinite}.expl,.reviewbox,.sug,#notice,#hintbox,#fixout{animation:rise .35s ease both}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+@media (max-width:999px){.primary,.ghost{min-height:44px}textarea{font-size:16px}.pane{box-shadow:5px 5px 0 var(--sh);padding:16px}}
+.bar{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:10px;margin:8px 0;font-weight:700;font-size:.9rem}
+.bar i{display:block;height:14px;border:2.5px solid var(--bd);border-radius:8px;background:var(--c1)}.bar.ai i{background:var(--c3)}.bar b{text-align:right;font-family:var(--mono)}
+.cmpres{margin:12px 0;padding:10px 14px;border:3px solid var(--bd);border-radius:12px;font-weight:800;color:#141414}.cmpres.ok{background:#b8f2c0}.cmpres.bad{background:#ffb3b3}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}@media (max-width:640px){.outs{grid-template-columns:1fr}}
+.outs small{display:block;font-weight:800;margin-bottom:4px}.outs pre{border:2.5px solid var(--bd);border-radius:10px;background:var(--code-bg);color:var(--code-ink);padding:10px;font-size:12.5px;white-space:pre-wrap}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cppTheme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700;800&family=Unbounded:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffd23f' stroke='%23141414' stroke-width='6'/%3E%3Ctext x='50' y='64' font-size='40' font-family='monospace' font-weight='900' text-anchor='middle'%3EC++%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top"><b>C++</b><span>Решатель</span></a>
+    <nav class="nav"><a href="#pLeft">Задача</a><a href="#pRight">Решение</a><a href="#check">Проверка</a></nav>
+    <span class="btns2"><select id="theme" aria-label="Тема"><option value="light">Лимонад</option><option value="dark">Ночной маркет</option><option value="notebook">Бубль-гам</option><option value="terminal">Мята</option></select><button class="ghost" id="openSet">Настройки API</button></span>
+  </header>
+  <section class="hero" id="top">
+    <div class="hero-txt">
+      <span class="sticker">✦ без регистрации и лишних слов</span>
+      <h1>Реши любую задачу на <mark>C++</mark> за пару кликов</h1>
+      <p>Опиши задачу словами и получи код, понятное объяснение, оценку сложности и запуск прямо на странице.</p>
+      <div class="pills"><span>⚡ быстро</span><span>🧠 с объяснением</span><span>🧪 запуск кода на месте</span><span>🎨 4 темы</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="codecard"><u></u><u></u><u></u>
+<pre>#include &lt;iostream&gt;
+int main() {
+  std::cout &lt;&lt; 2 * 2;
+}</pre><div class="badge100">100%<br>C++</div></div></div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div><span>✦ #include &lt;bits/stdc++.h&gt;</span><span>✦ vector&lt;int&gt;</span><span>✦ std::sort</span><span>✦ O(n log n)</span><span>✦ unordered_map</span><span>✦ int main()</span><span>✦ lambda []{}</span><span>✦ template&lt;typename T&gt;</span><span>✦ priority_queue</span><span>✦ return 0;</span><span>✦ const auto&amp;</span><span>✦ constexpr</span><span>✦ #include &lt;bits/stdc++.h&gt;</span><span>✦ vector&lt;int&gt;</span><span>✦ std::sort</span><span>✦ O(n log n)</span><span>✦ unordered_map</span><span>✦ int main()</span><span>✦ lambda []{}</span><span>✦ template&lt;typename T&gt;</span><span>✦ priority_queue</span><span>✦ return 0;</span><span>✦ const auto&amp;</span><span>✦ constexpr</span></div></div>
+  <div class="app">
+    <section class="pane" id="pLeft">
+      <h2 class="ph s1"><i>1</i>Условие задачи</h2>
+      <textarea id="task" placeholder="Опишите задачу словами. Числа для запуска вводятся ниже, в шаге 3.&#10;&#10;Условие: что нужно сделать&#10;Входные данные: что подаётся на вход&#10;Выходные данные: что вывести&#10;Ограничения: размеры и пределы&#10;Пример: ввод и ожидаемый вывод"></textarea>
+      <div class="chips" id="chips">
+        <button class="chip" data-t="2 умножить на 2">2 умножить на 2</button>
+        <button class="chip" data-t="Найти сумму чисел от 1 до 100">Сумма от 1 до 100</button>
+        <button class="chip" data-t="Проверить, является ли число простым">Простое ли число</button>
+        <button class="chip" data-t="Развернуть строку задом наперёд">Развернуть строку</button>
+      </div>
+      <div class="chips" id="hist" hidden></div>
+  <div class="examples">
+        <h3>Образцы хорошо оформленных задач — нажмите, чтобы подставить</h3>
+        <div class="cards" id="cards"></div>
+      </div>
+      <div class="row solverow"><button class="primary" id="solve">Решить задачу</button><span class="hint">Ctrl + Enter</span></div>
+      <div id="err" role="alert"></div>
+      <div id="notice" hidden></div>
+      <span id="result" hidden></span>
+    </section>
+    <section class="pane" id="pRight">
+      <h2 class="ph s2"><i>2</i>Решение</h2>
+      <div class="codebox">
+        <div class="codebar">
+          <span class="tabs"><button id="tMy" class="tab on">Мой код</button><button id="tAi" class="tab">Решение ИИ</button></span>
+          <span class="btns"><select id="std" aria-label="Стандарт"><option value="c++17">C++17</option><option value="c++20">C++20</option></select><button id="review">Улучшить код</button><button id="copy">Скопировать код</button></span>
+        </div>
+        <div id="edwrap"><pre id="codepre"><code id="code" spellcheck="false" autocapitalize="off"></code></pre></div>
+        <pre id="diffpre" hidden></pre>
+        <div class="diffbar" id="diffbar" hidden><span id="diffstat"></span>
+          <span class="btns"><button id="applyfix">Применить фикс в один клик</button><button id="rejectfix">Отклонить</button></span></div>
+      </div>
+      <div class="expl" id="explBox" hidden><h2>Объяснение</h2><div id="expl"></div></div>
+      <div class="reviewbox" id="reviewbox" hidden>
+        <h2>Предложения по улучшению</h2><div id="revout"></div>
+        <div class="row"><button class="primary" id="applyrev" hidden style="padding:10px 22px">Показать изменения в редакторе</button><span class="hint" id="revnote"></span></div>
+      </div>
+      <h2 class="ph s3" id="check"><i>3</i>Проверка</h2>
+      <div class="hint" style="margin:0 0 6px">Входные данные для программы: числа через пробел, например <b>3 5</b>. После решения поле заполняется само.</div>
+      <textarea id="stdin" placeholder="Например: 3 5"></textarea>
+      <div class="row"><button class="primary" id="run" style="padding:10px 20px">Запустить</button>
+        <label class="chk"><input type="checkbox" id="san"> Искать ошибки памяти</label></div>
+      <pre id="runout"></pre>
+      <div id="hintbox"></div><button class="ghost" id="fixbtn" hidden>Предложить исправление</button><div id="fixout"></div>
+      <h2 class="ph s2"><i>⇄</i>Сравнение кодов</h2>
+      <div class="hint" style="margin:0 0 8px">Запустит «Мой код» и «Решение ИИ» на одних и тех же входных данных и сравнит результат и скорость.</div>
+      <div class="row" style="margin-top:0"><button class="ghost" id="cmp">Сравнить результат и скорость</button><button class="ghost" id="cmpDiff">Показать разницу в коде</button></div>
+      <div id="cmpout"></div>
+    </section>
+  </div>
+<footer>
+    <a class="logo" href="#top"><b>C++</b><span>Решатель</span></a>
+    <span>Решено задач в этом браузере: <b id="solvedN">0</b></span>
+    <button id="toTop">↑ Наверх</button>
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <h2>Настройки API</h2>
+  <label for="prov">Провайдер</label>
+  <select id="prov"></select>
+  <label for="key">API-ключ</label>
+  <input id="key" type="password" autocomplete="off" placeholder="Вставьте ключ">
+  <label for="model">Модель</label>
+  <input id="model">
+  <div id="urlBox"><label for="url">Адрес API (OpenAI-совместимый)</label><input id="url" placeholder="https://.../v1/chat/completions"></div>
+  <label for="proxy">Прокси-адрес (необязательно)</label>
+  <input id="proxy" placeholder="https://имя.аккаунт.workers.dev">
+  <p class="hint" id="provHint" style="margin:14px 0 0"></p>
+  <p class="hint" style="margin:8px 0 0">Ключ хранится только в вашем браузере.</p>
+  <div class="actions">
+    <button class="ghost" id="cancel">Закрыть</button>
+    <button class="primary" id="save" style="padding:9px 20px">Сохранить</button>
+  </div>
+</dialog>
+
+<script>
+// Вставьте сюда адрес вашего воркера, например "https://cpp-proxy.ваш-аккаунт.workers.dev"
+// Встроенный API-ключ (необязательно). Если заполнить, посетителям не нужно вводить свой.
+// ВНИМАНИЕ: ключ виден всем, кто откроет код страницы.
+const BUILT_IN_KEY = "sk_60296e76d5539976e65d9531ec0eb6d2cb76e0f5c6d364ed";   // ключ ru-openrouter.ru
+const BUILT_IN_MODEL = "openai/gpt-4o-mini";   // можно добавить :floor (самая низкая цена) или :nitro (быстрее); каталог: api.ru-openrouter.ru/v1/models
+const DEFAULT_PROXY = location.hostname.endsWith(".netlify.app") ? "/api" : "https://cpp-proxy.rixen573.workers.dev";
+const HOSTKEY = {"api.groq.com":"groq","generativelanguage.googleapis.com":"gemini","openrouter.ai":"openrouter","api.openai.com":"openai","api.anthropic.com":"anthropic"};
+const getKey = () => cfg.key || BUILT_IN_KEY;
+const PROVIDERS = {
+  rur:{name:"ru-openrouter.ru (встроенный)",url:"https://api.ru-openrouter.ru/v1/chat/completions",model:BUILT_IN_MODEL,hint:"Ключ и баланс: личный кабинет ru-openrouter.ru. Цены в рублях."},
+  groq:{name:"Groq (бесплатный тариф)",url:"https://api.groq.com/openai/v1/chat/completions",model:"openai/gpt-oss-120b",hint:"Бесплатный ключ: console.groq.com"},
+  gemini:{name:"Google Gemini (бесплатный тариф)",url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",model:"gemini-3.7-flash",hint:"Бесплатный ключ: aistudio.google.com"},
+  openrouter:{name:"OpenRouter (есть бесплатные модели)",url:"https://openrouter.ai/api/v1/chat/completions",model:"deepseek/deepseek-chat-v3-0324:free",hint:"Ключ: openrouter.ai. Бесплатные модели имеют суффикс :free, список меняется."},
+  openai:{name:"OpenAI",url:"https://api.openai.com/v1/chat/completions",model:"gpt-4o-mini",hint:"Ключ: platform.openai.com"},
+  anthropic:{name:"Anthropic Claude",url:"https://api.anthropic.com/v1/messages",model:"claude-sonnet-4-6",hint:"Ключ: console.anthropic.com"},
+  custom:{name:"Свой OpenAI-совместимый адрес",url:"",model:"",hint:"Подойдёт любой сервис с форматом chat/completions, в том числе локальный."}
+};
+const $ = id => document.getElementById(id);
+let cfg = {provider:"rur",key:"",model:"",url:"",proxy:""};
+try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem("cppSolverCfg") || "{}")); } catch(e){}
+if (BUILT_IN_KEY) cfg = {provider:"rur",key:"",model:"",url:"",proxy:""};
+
+if (["llama-3.3-70b-versatile","gemini-2.0-flash"].includes(cfg.model)) cfg.model = "";
+if (BUILT_IN_KEY) $("openSet").hidden = true;
+for (const [id,p] of Object.entries(PROVIDERS)) $("prov").add(new Option(p.name,id));
+
+function fillDialog(){
+  const p = PROVIDERS[$("prov").value];
+  $("urlBox").hidden = $("prov").value !== "custom";
+  $("provHint").textContent = p.hint;
+}
+$("prov").onchange = () => {
+  const p = PROVIDERS[$("prov").value];
+  $("model").value = p.model; $("url").value = p.url; fillDialog();
+};
+$("openSet").onclick = () => {
+  $("prov").value = cfg.provider; $("key").value = cfg.key; $("proxy").value = cfg.proxy || "";
+  $("model").value = cfg.model || PROVIDERS[cfg.provider].model;
+  $("url").value = cfg.url || PROVIDERS[cfg.provider].url;
+  fillDialog(); $("dlg").showModal();
+};
+$("cancel").onclick = () => $("dlg").close();
+$("save").onclick = () => {
+  cfg = {provider:$("prov").value,key:$("key").value.trim(),model:$("model").value.trim(),url:$("url").value.trim(),proxy:$("proxy").value.trim()};
+  try { localStorage.setItem("cppSolverCfg", JSON.stringify(cfg)); } catch(e){}
+  $("dlg").close();
+};
+
+const SYSTEM = "Ты дружелюбный преподаватель C++. Пользователь может быть новичком и формулировать задачу просто или неточно, например «2 умножить на 2» или «посчитай сумму чисел от 1 до 10». " +
+  "Любой запрос, который можно превратить в программу или вычисление, решай на C++17. Недостающие детали додумывай разумно и называй допущения в объяснении: если числа названы прямо, программа считает именно их и выводит результат; если данных нет, программа читает их с клавиатуры. " +
+  "Не требуй формальных условий, формата ввода и ограничений, если запрос и так понятен. " +
+  "Отвечай НЕКОРРЕКТНО: (на следующих строках по-русски коротко объясни, что не так, и предложи 2-3 примера формулировки) ТОЛЬКО если запрос вообще нельзя превратить в программу: приветствие, обычный разговор, бессмыслица, вопрос не про программирование и не про вычисления. " +
+  "Задачи про алгоритмы машинного обучения и численные методы (k-средних, регрессия, сортировки и т.п.) решай обычным кодом на C++ без внешних библиотек; данные из условия задай в коде или читай из ввода. Если сомневаешься, решай, а не отказывай. Перед решением проверь условие на логические противоречия и невозможные объекты (например «квадратный круг», «наибольшее простое число», «сумма всех натуральных чисел», деление на ноль без смысла) и на явные ошибки в данных. Если такое есть — НЕ решай и не угадывай, а ответь НЕКОРРЕКТНО: объясни противоречие и предложи 2-3 корректные формулировки. " +
+  "Программа читает данные из стандартного ввода молча и выводит только результат: без приглашений вроде «Введите число», подписей и лишнего текста. Не используй аргументы командной строки (argc/argv). Формат ответа при решении: один блок кода ```cpp с полным компилируемым решением (с #include и короткими комментариями на русском), затем объяснение простым языком, без сложных терминов, как для новичка: что делает программа, по шагам. В самом конце ответа добавь три отдельные строки строго в таком формате: ВРЕМЯ: O(...), ПАМЯТЬ: O(...) и ВВОД: пример входных данных для запуска (числа через пробел, например ВВОД: 3 5; если строк несколько, раздели их символом |; если программа ничего не читает, напиши ВВОД: нет). Без лишних вступлений.";
+
+async function ask(task, system = SYSTEM){
+  const p = PROVIDERS[cfg.provider];
+  const url = cfg.provider === "custom" ? cfg.url : (cfg.url && cfg.provider===$("prov").value ? cfg.url : p.url);
+  const model = cfg.model || p.model;
+  const px = u => {
+    const base = cfg.proxy || DEFAULT_PROXY; if (!base) return u;
+    const x = new URL(u), k = HOSTKEY[x.hostname]; if (!k) return u;
+    return base.replace(/\/+$/,"") + "/" + k + x.pathname + x.search;
+  };
+  if (cfg.provider === "gemini") {
+    const gu = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(getKey());
+    const r = await fetch(px(gu),{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},
+        contents:[{role:"user",parts:[{text:task}]}],generationConfig:{temperature:0.2}})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw apiErr(r, d);
+    return (d.candidates?.[0]?.content?.parts || []).map(x => x.text || "").join("");
+  }
+  if (cfg.provider === "anthropic") {
+    const r = await fetch(px(PROVIDERS.anthropic.url),{method:"POST",headers:{
+      "Content-Type":"application/json","x-api-key":getKey(),"anthropic-version":"2023-06-01",
+      "anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model,max_tokens:3000,system:system,messages:[{role:"user",content:task}]})});
+    const d = await r.json();
+    if (!r.ok) throw apiErr(r, d);
+    return d.content.map(b => b.text || "").join("");
+  }
+  const r = await fetch(px(url),{method:"POST",headers:{
+    "Content-Type":"application/json","Authorization":"Bearer " + getKey()},
+    body:JSON.stringify({model,temperature:0.2,max_tokens:3500,messages:[{role:"system",content:system},{role:"user",content:task}]})});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw apiErr(r, d);
+  return d.choices?.[0]?.message?.content || "";
+}
+
+let mon = null;
+const getCode = () => mon ? mon.getValue() : $("code").innerText.replace(/\u00a0/g, " ");
+function setCode(t){ if (mon) mon.setValue(t); else $("code").innerHTML = highlight(t); updBar(); }
+(function(){
+  const c = $("code");
+  c.contentEditable = "plaintext-only";
+  if (c.contentEditable !== "plaintext-only") c.contentEditable = "true";
+  c.addEventListener("blur", () => { c.innerHTML = highlight(getCode()); });
+  c.addEventListener("keydown", e => {
+    if (e.key === "Tab") { e.preventDefault(); document.execCommand("insertText", false, "    "); }
+  });
+})();
+const apiErr = (r, d) => { const e = new Error(d.error?.message || d[0]?.error?.message || ("Ошибка " + r.status)); e.status = r.status; return e; };
+function friendly(e){
+  if (e instanceof TypeError) return "Нет соединения с сервером API. Проверьте интернет, отключите блокировщик рекламы и убедитесь, что провайдер доступен в вашем регионе.";
+  const st = e.status;
+  const tip = st === 401 || st === 403 ? "Проверьте API-ключ в настройках: он должен быть скопирован целиком, без пробелов, и относиться к выбранному провайдеру."
+    : st === 402 ? "На балансе ru-openrouter.ru не хватает средств. Пополните баланс или выберите модель дешевле (добавьте :floor к её названию)."
+    : st === 404 ? "Такой модели нет у провайдера. В настройках впишите актуальное название модели (список есть в документации провайдера)."
+    : st === 429 ? "Достигнут лимит бесплатных запросов. Подождите минуту и повторите или выберите другую модель."
+    : st === 413 ? "Условие слишком длинное. Сократите текст и попробуйте снова."
+    : st === 400 ? "Запрос отклонён. Проверьте название модели и длину условия."
+    : st >= 500 ? "Сервис провайдера временно недоступен. Повторите через пару минут." : "";
+  return "Не получилось: " + e.message + (tip ? "\n\nЧто делать: " + tip : "");
+}
+const HINTS = [
+  [/was not declared|has not been declared/, "Имя не объявлено: проверьте опечатки, объявите переменную до использования, подключите нужный #include или добавьте std::."],
+  [/expected\s+['‘"]?;/, "Не хватает точки с запятой в этой или предыдущей строке."],
+  [/expected .* before|expected declaration|expected ['‘]\}/, "Проверьте скобки: возможно, одна из них не закрыта."],
+  [/no match for ['‘]?operator|invalid operands/, "Операция неприменима к этим типам: проверьте типы переменных."],
+  [/SIGSEGV|Segmentation/i, "Выход за границы массива или обращение к несуществующему элементу."],
+  [/SIGFPE|floating point/i, "Деление на ноль."],
+  [/SIGKILL|SIGXCPU|timed? ?out|time limit|Killed/i, "Программа работает слишком долго или занимает слишком много памяти: возможен бесконечный цикл."]
+];
+function showHints(t){
+  const h = HINTS.filter(([re, m]) => m && re.test(t)).map(x => x[1]);
+  const loop = $("stdin").value.trim() && /введите|usage|использование|enter /i.test(t);
+  if (loop) h.push("Программа снова просит ввести данные, хотя они отправлены. Скорее всего, код читает их не из стандартного ввода. Нажмите «Предложить исправление».");
+  $("hintbox").innerHTML = h.length ? "<strong>Подсказка:</strong> " + esc(h.join(" ")) : "";
+  $("fixbtn").hidden = !(/Компилятор:|Сигнал|Код завершения|Статус:/.test(t) || loop);
+  $("fixout").innerHTML = "";
+}
+const FIXSYS = "Ты преподаватель C++. Тебе дают код и результат его компиляции или запуска с ошибкой. Программа должна читать данные из стандартного ввода (cin) молча и печатать только результат, без приглашений вроде «Введите число» и без аргументов командной строки. Исправь код минимально: меняй только то, что нужно для устранения ошибки, остальной код и форматирование оставь как есть. Ответ ТОЛЬКО в JSON без markdown: {\"explanation\":\"2-4 предложения по-русски: в чём причина ошибки и что именно изменено\",\"fixed_code\":\"полный исправленный код программы\"}";
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const KW = "alignas|alignof|auto|break|case|catch|class|const|constexpr|continue|default|delete|do|else|enum|explicit|false|for|friend|goto|if|inline|namespace|new|noexcept|nullptr|operator|private|protected|public|return|sizeof|static|struct|switch|template|this|throw|true|try|typedef|typename|using|virtual|while|override|final";
+const TY = "void|bool|char|int|long|short|float|double|unsigned|signed|size_t|string|vector|map|set|unordered_map|unordered_set|multiset|pair|array|deque|queue|stack|priority_queue|bitset|list|tuple|ll|ull|int64_t|uint64_t|int32_t|uint32_t|cin|cout|cerr|endl|std";
+const RE = new RegExp("(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|(^[ \\t]*#[^\\n]*)|(\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*')|\\b(" + KW + ")\\b|\\b(" + TY + ")\\b|\\b(\\d[\\d.]*(?:e[+-]?\\d+)?[uUlLfF]*)\\b|\\b([A-Za-z_]\\w*)(?=\\s*\\()","gm");
+function highlight(src){
+  let out = "", last = 0, m;
+  RE.lastIndex = 0;
+  while ((m = RE.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const cls = m[1] ? "c" : m[2] ? "p" : m[3] ? "s" : m[4] ? "k" : m[5] ? "t" : m[6] ? "n" : "f";
+    out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+    last = m.index + m[0].length;
+  }
+  return out + esc(src.slice(last));
+}
+function renderText(t){
+  return t.trim().split(/\n{2,}/).map(par => "<p>" + esc(par)
+    .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\n/g,"<br>") + "</p>").join("");
+}
+
+$("solve").onclick = async () => {
+  const task = $("task").value.trim();
+  $("err").textContent = ""; $("notice").hidden = true;
+  if (!task) { $("err").textContent = "Введите условие задачи."; return; }
+  if (task.length < 3 || !/[A-Za-zА-Яа-яЁё0-9]/.test(task)) { $("err").textContent = "Опишите, что нужно сделать, хотя бы парой слов, например: «2 умножить на 2»."; return; }
+  if (looksLikeData(task)) { useAsInput(task); return; }
+  const bad0 = checkNonsense(task); if (bad0) { showNotice(bad0); return; }
+  if (!getKey() && !cfg.proxy && !DEFAULT_PROXY) { $("err").textContent = "Добавьте API-ключ в настройках (кнопка справа вверху)."; return; }
+  const btn = $("solve"); btn.disabled = true; const msgs = ["Читаю условие", "Подбираю алгоритм", "Пишу код", "Проверяю сложность"]; let mi = 0;
+  btn.innerHTML = '<span class="spin"></span>' + msgs[0] + "…";
+  const tm = setInterval(() => { btn.innerHTML = '<span class="spin"></span>' + msgs[++mi % msgs.length] + "…"; }, 2200);
+  try {
+    const taskFull = task + "\n\nИспользуй стандарт " + $("std").value + ".";
+    const isBad = t => /^[\s*#_>]*НЕКОРРЕКТНО/.test(t);
+    const grab = t => t.match(/```[^\n]*\n([\s\S]*?)(?:```|$)/);
+    const unbad = t => t.replace(/^[\s*#_>]*НЕКОРРЕКТНО[\s:*_#-]*/, "");
+    let text = await ask(taskFull), bad = null, m = null;
+    if (isBad(text)) bad = unbad(text); else m = grab(text);
+    if (!m && bad === null) {
+      text = await ask(taskFull + "\n\nВерни ответ строго в формате: блок ```cpp с полным кодом, затем объяснение и три строки ВРЕМЯ, ПАМЯТЬ, ВВОД.");
+      if (isBad(text)) bad = unbad(text); else m = grab(text);
+    }
+    if (!m) {
+      const note = (bad !== null ? bad : text).trim();
+      $("notice").innerHTML = "<h3>" + (bad !== null ? "Нужно уточнить условие" : "Нейросеть не вернула код") + "</h3>" + renderText(note || "Пустой ответ. Нажмите «Решить задачу» ещё раз.");
+      $("notice").hidden = false;
+      $("notice").scrollIntoView({behavior:"smooth",block:"nearest"});
+      return;
+    }
+    const rest = (text.slice(0, m.index) + text.slice(m.index + m[0].length)).replace(/^[\s\-*_#>]*(?:Объяснение|Пояснение)(?:\s+решения)?[\s:*_#\-]*/i,"");
+    setTab("ai", m[1].trimEnd()); pushHist(task);
+    const mt = rest.match(/^[\s*_#>-]*ВРЕМЯ[\s:*_]*(O\(.*?\))[\s*_.]*$/im), mm = rest.match(/^[\s*_#>-]*ПАМЯТЬ[\s:*_]*(O\(.*?\))[\s*_.]*$/im);
+    const clean = rest.replace(/^[\s*_#>-]*(?:ВРЕМЯ|ПАМЯТЬ)[^\n]*\n?/gim, "").replace(/^[\s*_#>-]*ВВОД[*_]*\s*:[^\n]*\n?/gm, "");
+    const mv = rest.match(/^[\s*_#>-]*ВВОД[*_]*\s*:[*_\s]*(.*?)[\s*_]*$/m);
+    if (mv) { const v = mv[1].trim(); $("stdin").value = !v || /^нет\.?$/i.test(v) ? "" : v.replace(/\s*\|\s*/g, "\n"); }
+    $("expl").innerHTML = (mt || mm ? '<div class="badges">' + (mt ? '<span class="badge">⏱ время ' + esc(mt[1]) + '</span>' : '') + (mm ? '<span class="badge">▤ память ' + esc(mm[1]) + '</span>' : '') + '</div>' : '') + renderText(clean || "Объяснение не получено.");
+    $("runout").textContent = ""; showHints(""); $("reviewbox").hidden = true; exitDiff();
+    $("explBox").hidden = false;
+    $("result").hidden = false;
+  } catch (e) {
+    $("err").textContent = friendly(e);
+  } finally { clearInterval(tm); btn.disabled = false; btn.textContent = "Решить задачу"; }
+};
+$("task").addEventListener("keydown", e => { if (e.ctrlKey && e.key === "Enter") $("solve").click(); });
+function tfetch(url, opts, ms = 18000){
+  const c = new AbortController(), id = setTimeout(() => c.abort(), ms);
+  return fetch(url, Object.assign({signal: c.signal}, opts)).finally(() => clearTimeout(id));
+}
+async function runJudge0(code, stdin){
+  const std = $("std").value === "c++20" ? "c++2a" : $("std").value;
+  const r = await tfetch("https://ce.judge0.com/submissions?base64_encoded=false&wait=true", {method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({source_code:code,language_id:54,stdin,compiler_options:"-std=" + std + " -O2"})}, 25000);
+  if (!r.ok) throw new Error("Judge0: ошибка " + r.status);
+  const d = await r.json();
+  let t = "";
+  if (d.compile_output) t += "Компилятор:\n" + d.compile_output + "\n";
+  if (d.stdout) t += d.stdout;
+  if (d.stderr) t += "\n[stderr]\n" + d.stderr;
+  if (d.exit_code) t += "\nКод завершения: " + d.exit_code;
+  if (d.status && d.status.id > 4 && d.status.id !== 6) t += "\nСтатус: " + d.status.description;
+  return t;
+}
+let lastExec = null;
+async function runWandbox(code, stdin){
+  const r = await tfetch("https://wandbox.org/api/compile.json",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({compiler:"gcc-head",code,stdin,"compiler-option-raw":"-std=" + $("std").value + "\n-O2" + ($("san").checked ? "\n-fsanitize=address,undefined" : ""),save:false})});
+  if (!r.ok) throw new Error("Wandbox: ошибка " + r.status);
+  const d = await r.json();
+  let t = "";
+  if (d.compiler_error) t += "Компилятор:\n" + d.compiler_error + "\n";
+  if (d.program_output) t += d.program_output;
+  if (d.program_error) t += "\n[stderr]\n" + d.program_error;
+  if (d.signal) t += "\nСигнал: " + d.signal;
+  if (d.status !== undefined && String(d.status) !== "0") t += "\nКод завершения: " + d.status;
+  return t;
+}
+async function runGodbolt(code, stdin){
+  const r = await tfetch("https://godbolt.org/api/compiler/g132/compile",{method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({source:code,options:{userArguments:"-std=" + $("std").value + " -O2" + ($("san").checked ? " -fsanitize=address,undefined" : ""),
+      executeParameters:{args:[],stdin},compilerOptions:{executorRequest:true},filters:{execute:true}}})});
+  if (!r.ok) throw new Error("Compiler Explorer: ошибка " + r.status);
+  const d = await r.json();
+  const j = a => (a || []).map(x => x.text).join("\n");
+  const b = d.buildResult || {}; lastExec = Number(d.execTime) || null;
+  let t = "";
+  if (d.didExecute === false || (b.code && b.code !== 0)) t += "Компилятор:\n" + j(b.stderr || d.stderr) + "\n";
+  t += j(d.stdout);
+  if (d.didExecute !== false && !(b.code && b.code !== 0) && j(d.stderr).trim()) t += "\n[stderr]\n" + j(d.stderr).trim();
+  if (d.code) t += "\nКод завершения: " + d.code;
+  return t;
+}
+$("run").onclick = async () => {
+  const b = $("run"), out = $("runout"), code = getCode(), stdin = $("stdin").value + ($("stdin").value && !$("stdin").value.endsWith("\n") ? "\n" : "");
+  b.disabled = true; b.innerHTML = '<span class="spin"></span>Компиляция…'; out.textContent = "";
+  try {
+    if (!code.trim()) throw new Error("Блок кода пуст: сначала получите решение или вставьте свой код.");
+    let t;
+    t = await execCode(code, stdin);
+    out.textContent = t.trim() || "(пустой вывод)"; out.title = "Запуск: " + (window.lastSvc || ""); showHints(t); stdinHint(code);
+  } catch (e) {
+    out.textContent = e instanceof TypeError
+      ? "Не удалось связаться ни с Wandbox, ни с Compiler Explorer. Проверьте интернет, блокировщики рекламы и доступность этих сайтов в вашей сети."
+      : "Не получилось: " + e.message;
+  } finally { b.disabled = false; b.textContent = "Скомпилировать и запустить"; }
+};
+function diffLines(a, b){
+  const n = a.length, m = b.length, L = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    L[i][j] = a[i] === b[j] ? L[i+1][j+1] + 1 : Math.max(L[i+1][j], L[i][j+1]);
+  const out = []; let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { out.push([" ", a[i]]); i++; j++; }
+    else if (L[i+1][j] >= L[i][j+1]) out.push(["-", a[i++]]);
+    else out.push(["+", b[j++]]);
+  }
+  while (i < n) out.push(["-", a[i++]]);
+  while (j < m) out.push(["+", b[j++]]);
+  return out;
+}
+let pendingFix = "", pendingKind = "fix";
+function exitDiff(){ $("diffpre").hidden = true; $("diffbar").hidden = true; $("edwrap").hidden = false; pendingFix = ""; }
+function showDiff(oldCode, newCode, label = "Предложено исправление", btn = "Применить фикс в один клик", kind = "fix"){
+  const a = oldCode.split("\n").map(x => x.trimEnd()), b = newCode.split("\n").map(x => x.trimEnd());
+  const d = diffLines(a, b), keep = d.map(() => false);
+  d.forEach((x, i) => { if (x[0] !== " ") for (let k = Math.max(0, i - 2); k <= Math.min(d.length - 1, i + 2); k++) keep[k] = true; });
+  let html = "", skipped = 0, add = 0, del = 0;
+  const flush = () => { if (skipped) { html += '<span class="dl gap">⋯ ' + skipped + ' неизменённых строк</span>'; skipped = 0; } };
+  d.forEach(([t, line], i) => {
+    if (t === "+") add++; if (t === "-") del++;
+    if (!keep[i]) { skipped++; return; }
+    flush();
+    html += '<span class="dl ' + (t === "+" ? "add" : t === "-" ? "del" : "") + '"><span class="mk">' + t + '</span>' + (highlight(line) || " ") + '</span>';
+  });
+  flush();
+  if (!add && !del) return false;
+  $("diffpre").innerHTML = html;
+  $("diffstat").innerHTML = label + ': <span style="color:#f85149">−' + del + '</span> <span style="color:#3fb950">+' + add + '</span>';
+  $("edwrap").hidden = true; $("diffpre").hidden = false; $("diffbar").hidden = false;
+  pendingFix = newCode; pendingKind = kind; $("applyfix").textContent = btn;
+  return true;
+}
+$("fixbtn").onclick = async () => {
+  if (!getKey() && !cfg.proxy && !DEFAULT_PROXY) { $("fixout").textContent = "Для исправления нужен API-ключ: добавьте его в настройках."; return; }
+  const b = $("fixbtn"), code = getCode(); b.disabled = true; b.textContent = "Ищу исправление…"; exitDiff();
+  try {
+    const txt = await ask("Код:\n" + code + "\n\nВходные данные на stdin:\n" + $("stdin").value + "\n\nРезультат запуска:\n" + $("runout").textContent, FIXSYS);
+    let d = null;
+    try { d = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1)); } catch (_) {}
+    if (!d || !d.fixed_code) { $("fixout").innerHTML = renderText(txt); return; }
+    $("fixout").innerHTML = renderText(String(d.explanation || ""));
+    if (!showDiff(code, String(d.fixed_code).replace(/\s+$/, ""))) $("fixout").innerHTML += "<p>Нейросеть не нашла, что менять в коде. Возможно, дело во входных данных.</p>";
+    else $("edwrap").scrollIntoView({behavior:"smooth", block:"nearest"});
+  } catch (e) { $("fixout").textContent = friendly(e); }
+  finally { b.disabled = false; b.textContent = "Предложить исправление"; }
+};
+$("applyfix").onclick = () => {
+  if (!pendingFix) return;
+  const kind = pendingKind;
+  if (kind === "cmp") { exitDiff(); return; }
+  setCode(pendingFix); exitDiff();
+  if (kind === "review") { $("revnote").textContent = "Улучшения применены. Запустите код и убедитесь, что результат не изменился."; $("applyrev").hidden = true; }
+  else $("fixout").innerHTML += "<p><strong>Исправление применено.</strong> Запустите код ещё раз, чтобы проверить.</p>";
+};
+$("rejectfix").onclick = exitDiff;
+const REVSYS = "Ты старший C++-разработчик на код-ревью. Тебе дают рабочую программу. Предложи 2-3 самых полезных улучшения именно для C++ без изменения поведения: STL-алгоритмы вместо сырых циклов, const-ссылки вместо копирования, range-based for, structured bindings, reserve, emplace_back, constexpr, RAII и умные указатели, подходящие типы. Не придирайся к стилю ради стиля; если улучшать нечего, верни пустой список. Ответ ТОЛЬКО в JSON без markdown: {\"suggestions\":[{\"title\":\"кратко по-русски, например: Заменил сырой цикл на std::find_if\",\"why\":\"1-2 предложения по-русски, чем это лучше\",\"before\":\"короткий фрагмент до\",\"after\":\"тот же фрагмент после\"}],\"full_code\":\"полный код программы со всеми улучшениями\"}";
+let revCode = "";
+$("review").onclick = async () => {
+  const code = getCode(), b = $("review"), box = $("reviewbox"), out = $("revout");
+  exitDiff(); box.hidden = false; $("applyrev").hidden = true; $("revnote").textContent = "";
+  if (!code.trim()) { out.textContent = "Блок кода пуст: сначала получите решение или вставьте свой код."; return; }
+  if (!getKey() && !cfg.proxy && !DEFAULT_PROXY) { out.textContent = "Для анализа нужен API-ключ: добавьте его в настройках."; return; }
+  b.disabled = true; b.textContent = "Анализирую…";
+  out.innerHTML = '<span class="spin"></span>Ищу, что можно улучшить…';
+  try {
+    const txt = await ask("Программа:\n" + code, REVSYS);
+    let d = null;
+    try { d = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1)); } catch (_) {}
+    if (!d || !Array.isArray(d.suggestions)) { out.innerHTML = renderText(txt); return; }
+    if (!d.suggestions.length) { out.textContent = "Код в хорошей форме: серьёзных улучшений не нашлось."; return; }
+    out.innerHTML = d.suggestions.slice(0, 3).map(x =>
+      '<div class="sug"><h3>' + esc(String(x.title || "")) + '</h3><p>' + esc(String(x.why || "")) + '</p>' +
+      '<div class="diff"><div class="mini"><div class="lab">Было</div><pre>' + highlight(String(x.before || "").trim()) + '</pre></div>' +
+      '<div class="mini"><div class="lab">Стало</div><pre>' + highlight(String(x.after || "").trim()) + '</pre></div></div></div>').join("");
+    if (d.full_code) { revCode = String(d.full_code); $("applyrev").hidden = false; }
+  } catch (e) { out.textContent = friendly(e); }
+  finally { b.disabled = false; b.textContent = "Улучшить код"; }
+};
+$("applyrev").onclick = () => {
+  if (!revCode) return;
+  const ok = showDiff(getCode(), revCode.trim(), "Предлагаемые улучшения", "Применить улучшения", "review");
+  $("revnote").textContent = ok ? "Изменения показаны в редакторе выше: примите или отклоните их." : "Улучшенная версия не отличается от текущего кода.";
+  if (ok) $("diffpre").scrollIntoView({behavior:"smooth", block:"nearest"});
+};
+const EXAMPLES = [
+  {title:"Возрастающая подпоследовательность", hint:"Динамика, массив из n чисел",
+   text:"Условие: дан массив из n целых чисел. Найдите длину самой длинной строго возрастающей подпоследовательности (элементы можно брать не подряд, но порядок сохраняется).\n\nВходные данные: в первой строке число n, во второй строке n целых чисел.\n\nВыходные данные: одно число — искомая длина.\n\nОграничения: 1 ≤ n ≤ 100000, |a[i]| ≤ 10^9.\n\nПример:\nВвод:\n8\n10 9 2 5 3 7 101 18\nВывод:\n4"},
+  {title:"Правильные скобки", hint:"Стек, строка из ( ) [ ] { }",
+   text:"Условие: дана строка из символов ( ) [ ] { }. Определите, является ли она правильной скобочной последовательностью: каждая открывающая скобка должна быть закрыта скобкой того же типа в правильном порядке.\n\nВходные данные: одна строка длиной от 1 до 100000 символов.\n\nВыходные данные: YES, если последовательность правильная, иначе NO.\n\nПример:\nВвод:\n([]{})\nВывод:\nYES"},
+  {title:"Сумма цифр числа", hint:"Для начинающих, одно число",
+   text:"Условие: дано натуральное число n. Найдите сумму его цифр.\n\nВходные данные: одно число n.\n\nВыходные данные: одно число — сумма цифр.\n\nОграничения: 1 ≤ n ≤ 10^18.\n\nПример:\nВвод:\n12345\nВывод:\n15"}
+];
+$("cards").innerHTML = EXAMPLES.map((x, i) =>
+  '<button class="card" data-i="' + i + '"><b>' + esc(x.title) + '</b><span>' + esc(x.hint) + '</span></button>').join("");
+$("cards").onclick = e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  $("task").value = EXAMPLES[+c.dataset.i].text;
+  $("task").focus(); $("task").scrollIntoView({behavior:"smooth", block:"center"});
+};
+$("chips").onclick = e => {
+  const t = e.target.dataset && e.target.dataset.t;
+  if (t) { $("task").value = t; $("task").focus(); }
+};
+const sb = document.createElement("div"); sb.className = "statusbar"; sb.id = "sbar"; $("diffbar").after(sb);
+function updBar(){
+  const c = getCode();
+  $("sbar").textContent = "Строк: " + c.split("\n").length + "  ·  Символов: " + c.length + "  ·  " + $("std").selectedOptions[0].text + "  ·  " + (cur === "ai" ? "Решение ИИ" : "Мой код");
+}
+$("std").onchange = updBar; $("code").addEventListener("input", updBar);
+$("theme").value = document.documentElement.dataset.theme || "light";
+$("theme").onchange = () => { document.documentElement.dataset.theme = $("theme").value; try { localStorage.setItem("cppTheme", $("theme").value); } catch (e) {} };
+let hist = []; try { hist = JSON.parse(localStorage.getItem("cppHist") || "[]"); } catch (e) {}
+const attr = x => esc(x).replace(/"/g, "&quot;");
+function renderHist(){
+  const h = $("hist"); h.hidden = !hist.length;
+  h.innerHTML = hist.length ? '<span class="hint">Недавние:</span>' + hist.map((x, i) => '<button class="chip" data-i="' + i + '" title="' + attr(x.slice(0, 200)) + '">' + esc(x.replace(/\s+/g, " ").slice(0, 28)) + (x.length > 28 ? "…" : "") + '</button>').join("") : "";
+}
+$("hist").onclick = e => { const c = e.target.closest(".chip"); if (c) { $("task").value = hist[+c.dataset.i]; $("task").focus(); } };
+function pushHist(t){ hist = [t, ...hist.filter(x => x !== t)].slice(0, 5); try { localStorage.setItem("cppHist", JSON.stringify(hist)); } catch (e) {} renderHist(); bumpSolved(); }
+renderHist();
+const SHAPES = [["квадратн","квадрат"],["кругл","круг"],["треугольн","треугольник"],["прямоугольн","прямоугольник"]];
+const NONSENSE = [
+  [/наибольш\p{L}*\s+(?:простое|натуральн\p{L}*)\s+числ/u, "Наибольшего простого или натурального числа не существует: их бесконечно много.\n\nДобавьте границу, например: «Найти наибольшее простое число, не превышающее N»."],
+  [/сумм\p{L}*\s+всех\s+натуральн/u, "Сумма всех натуральных чисел бесконечна.\n\nУкажите границу, например: «Найти сумму чисел от 1 до N»."]
+];
+function checkNonsense(t){
+  const low = t.toLowerCase();
+  if (t.length > 6000) return "Условие слишком длинное. Оставьте только суть: что дано, что нужно найти и ограничения.";
+  for (const [re, msg] of NONSENSE) if (re.test(low)) return msg;
+  for (const [adj, a] of SHAPES) for (const [, noun] of SHAPES) {
+    if (noun === a || (adj === "прямоугольн" && noun === "треугольник") || (adj === "квадратн" && noun === "прямоугольник")) continue;
+    const m = low.match(new RegExp(adj + "\\p{L}*\\s+" + noun + "\\p{L}*", "u"));
+    if (m) return "В условии противоречие: **" + m[0] + "**. Такой фигуры не существует.\n\nУточните, о какой фигуре речь, например: «Найти площадь круга по радиусу» или «Найти площадь квадрата по стороне».";
+  }
+  return null;
+}
+function showNotice(txt){ $("notice").innerHTML = "<h3>Нужно уточнить условие</h3>" + renderText(txt); $("notice").hidden = false; }
+function stdinHint(code){
+  if (!$("stdin").value.trim() && !$("hintbox").innerHTML && /\bcin\b|scanf|getline|gets/.test(code))
+    $("hintbox").innerHTML = "<strong>Подсказка:</strong> программа читает данные, а поле ввода пустое. Впишите значения в поле «Входные данные», например: 3 5.";
+}
+function looksLikeData(t){ return /^[\d\s.,\-]+$/.test(t) && /\d/.test(t); }
+function useAsInput(t){
+  const now = getCode().trim();
+  if (!bufs.ai.trim() && (!now || now === TEMPLATE.trim())) {
+    showNotice("Это похоже на числа для ввода, а не на условие задачи.\n\nСначала опишите задачу словами, например: «сложи два числа a и b», и нажмите «Решить задачу». Потом введите значения (например 3 5) в поле «Входные данные» в шаге 3.");
+    return;
+  }
+  if (cur === "my" && now === TEMPLATE.trim()) setTab("ai");
+  $("stdin").value = t.replace(/,/g, " ").trim();
+  showNotice("Это похоже на входные данные, а не на условие задачи, поэтому я вставил их в поле «Входные данные» (шаг 3) и запустил программу.\n\nЧтобы решить новую задачу, опишите её словами.");
+  $("notice").querySelector("h3").textContent = "Данные для программы";
+  $("stdin").scrollIntoView({behavior: "smooth", block: "center"});
+  $("run").click();
+}
+let solved = 0; try { solved = +localStorage.getItem("cppSolved") || 0; } catch (e) {}
+function bumpSolved(){ solved++; try { localStorage.setItem("cppSolved", solved); } catch (e) {} $("solvedN").textContent = solved; }
+$("solvedN").textContent = solved;
+$("toTop").onclick = () => scrollTo({top: 0, behavior: "smooth"});
+const TEMPLATE = "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n";
+const bufs = {my: TEMPLATE, ai: ""}; let cur = "my";
+function setTab(t, text){
+  bufs[cur] = getCode(); if (text != null) bufs[t] = text; cur = t; setCode(bufs[t]);
+  $("tMy").classList.toggle("on", t === "my"); $("tAi").classList.toggle("on", t === "ai"); exitDiff();
+}
+$("tMy").onclick = () => cur !== "my" && setTab("my");
+$("tAi").onclick = () => cur !== "ai" && setTab("ai");
+setCode(TEMPLATE);
+
+const EMUSYS = "Ты точный интерпретатор C++. Тебе дают программу и входные данные. Выведи ТОЛЬКО то, что программа напечатала бы в стандартный вывод: без пояснений, без markdown и без кавычек вокруг. Если программа не скомпилируется, выведи слово «Компилятор:» и на следующей строке краткое сообщение об ошибке. Если программа упала во время работы, выведи то, что успело напечататься, и строку «Код завершения: 1».";
+async function execCode(code, stdin){
+  const all = {wandbox: runWandbox, godbolt: runGodbolt, judge0: runJudge0};
+  let order = ["wandbox", "godbolt", "judge0"];
+  if ($("san").checked) order = order.filter(x => x !== "judge0");
+  let last = null; try { last = localStorage.getItem("cppExec"); } catch (e) {}
+  if (last && order.includes(last)) order = [last, ...order.filter(x => x !== last)];
+  const failed = [];
+  for (const k of order) {
+    try { const t = await all[k](code, stdin); window.lastSvc = k; try { localStorage.setItem("cppExec", k); } catch (e) {} return t; }
+    catch (e) { failed.push("• " + k + " — " + (e.name === "AbortError" ? "не ответил вовремя" : e instanceof TypeError ? "нет доступа" : String(e.message).slice(0, 70))); }
+  }
+  if (!needKey()) {
+    try {
+      const out = await ask("Программа:\n" + code + "\n\nВходные данные:\n" + stdin, EMUSYS);
+      window.lastSvc = "нейросеть";
+      return "⚠ Сервисы запуска недоступны (" + failed.map(x => x.replace("• ", "")).join("; ") + "). Результат получен нейросетью и может быть неточным.\n\n" + out.replace(/^```\w*\n?/, "").replace(/```\s*$/, "").trim();
+    } catch (e) {}
+  }
+  throw new Error("ни один сервис запуска не ответил:\n" + failed.join("\n") + "\n\nЕсли включён VPN, выключите его: часть сервисов блокирует адреса VPN. Также отключите блокировщик рекламы.");
+}
+const norm = x => String(x).trim().replace(/\s+/g, " ");
+const needKey = () => !getKey() && !cfg.proxy && !DEFAULT_PROXY;
+$("cmp").onclick = async () => {
+  bufs[cur] = getCode();
+  const my = bufs.my, ai = bufs.ai, o = $("cmpout"), b = $("cmp");
+  if (!ai.trim()) { o.textContent = "Сначала получите решение ИИ: кнопка «Решить задачу»."; return; }
+  if (!my.trim() || my.trim() === TEMPLATE.trim()) { o.textContent = "Вставьте свой код во вкладку «Мой код»."; return; }
+  const raw = $("stdin").value, stdin = raw + (raw && !raw.endsWith("\n") ? "\n" : "");
+  b.disabled = true; o.innerHTML = '<span class="spin"></span>Запускаю оба кода…';
+  try {
+    const res = [];
+    for (const [name, code, cls] of [["Мой код", my, "my"], ["Решение ИИ", ai, "ai"]]) {
+      const t0 = performance.now(); lastExec = null;
+      const out = await execCode(code, stdin);
+      res.push({name, cls, out: out.trim(), wall: performance.now() - t0, exact: window.lastSvc === "godbolt" && lastExec != null ? lastExec : null});
+    }
+    const exact = res.every(r => r.exact != null), vals = res.map(r => exact ? r.exact : r.wall), mx = Math.max(...vals, 1);
+    const same = norm(res[0].out) === norm(res[1].out), err = /Компилятор:/.test(res[0].out + res[1].out);
+    o.innerHTML = '<div class="cmpres ' + (same ? "ok" : "bad") + '">' + (same ? "✓ Результаты совпадают" : "✗ Результаты отличаются") + '</div>' +
+      (same ? "" : '<div class="outs">' + res.map(r => '<div><small>' + r.name + '</small><pre>' + esc(r.out || "(пусто)") + '</pre></div>').join("") + '</div>') +
+      res.map((r, i) => '<div class="bar ' + r.cls + '"><span>' + r.name + '</span><i style="width:' + Math.max(5, vals[i] / mx * 100) + '%"></i><b>' + Math.round(vals[i]) + ' мс' + (exact ? "" : " ≈") + '</b></div>').join("") +
+      (exact ? "" : '<p class="hint">≈ Приблизительно: время включает компиляцию и сеть, сервис не вернул точное время выполнения.</p>') +
+      (err ? '<p class="hint">У одного из кодов ошибка компиляции, сравнение скорости неточно.</p>' : "");
+  } catch (e) { o.textContent = friendly(e); }
+  finally { b.disabled = false; }
+};
+$("cmpDiff").onclick = () => {
+  bufs[cur] = getCode();
+  if (!bufs.ai.trim() || !bufs.my.trim()) { $("cmpout").textContent = "Нужны оба кода: свой во вкладке «Мой код» и решение ИИ."; return; }
+  const ok = showDiff(bufs.my, bufs.ai, "Красное — только в вашем коде, зелёное — только в решении ИИ", "Закрыть сравнение", "cmp");
+  if (!ok) $("cmpout").textContent = "Коды совпадают."; else $("diffpre").scrollIntoView({behavior: "smooth", block: "nearest"});
+};
+$("copy").onclick = async () => {
+  const b = $("copy");
+  try { await navigator.clipboard.writeText(getCode()); b.textContent = "Скопировано"; }
+  catch(e){ const r = document.createRange(); r.selectNodeContents($("code")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Выделено — нажмите Ctrl+C"; }
+  setTimeout(() => b.textContent = "Скопировать код", 1800);
+};
+</script>
+</body>
+</html>
